@@ -143,8 +143,10 @@ $('createStaffBtn').onclick=()=>{
 $('refreshStaffBtn').onclick=()=>AndroidFirebase.loadStaff();
 window.onStaffList=result=>{if(!result.ok){$('staffList').innerHTML='<div class="notice">'+esc(result.message||'Gagal memuat petugas.')+'</div>';return}renderStaffList(result.staff||[])};
 window.onStaffActionResult=result=>{
-  $('createStaffBtn').disabled=false;$('staffMessage').textContent=result.message|| (result.ok?'Berhasil.':'Gagal.');
+  $('createStaffBtn').disabled=false;
+  $('staffMessage').textContent=result.message|| (result.ok?'Berhasil.':'Gagal.');
   if(result.ok){$('newStaffName').value='';$('newStaffEmail').value='';$('newStaffPassword').value='';}
+  else alert('Operasi petugas gagal: '+(result.message||'Periksa koneksi dan Firestore Rules.'));
 };
 function init(){renderHeader();renderInputs();renderPriceSettings();updateDashboard();renderHistory();runReport()}
 
